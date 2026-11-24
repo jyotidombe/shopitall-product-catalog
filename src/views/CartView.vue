@@ -35,28 +35,76 @@ const cartTotal = computed(()=>
         Explore products
     </RouterLink>
   </div>
-  <div v-for="item in cartProducts" :key="item.id">
-    <h3>{{ item.title }}</h3>
-    <p>Price: {{ item.price }}</p>
+    <!-- Shopping Cart -->
+  <div v-else class="cart-container">
+    <h2>Shopping Cart</h2>
 
-    <button
-      @click="cartStore.updateQuantity(item.id, item.quantity - 1)"
-    >
-      −
-    </button>
+    <div class="cart-content">
 
-    <span>{{ item.quantity }}</span>
+      <!-- Cart Items -->
+      <div class="cart-items">
+        <div
+          class="cart-item"
+          v-for="item in cartProducts"
+          :key="item.id"
+        >
+          <img :src="item.image" :alt="item.title" />
 
-    <button
-      @click="cartStore.updateQuantity(item.id, item.quantity + 1)"
-    >
-      +
-    </button>
+          <div class="product-info">
+            <h3>{{ item.title }}</h3>
+            <p>Price: ₹{{ item.price }}</p>
+          </div>
 
-    <button @click="cartStore.removeFromCart(item.id)">
-      Remove
-    </button>
+          <div class="quantity">
+            <button
+              @click="cartStore.updateQuantity(item.id, item.quantity - 1)"
+              :disabled="item.quantity <= 1"
+            >
+              -
+            </button>
+
+            <span>{{ item.quantity }}</span>
+
+            <button
+              @click="cartStore.updateQuantity(item.id, item.quantity + 1)"
+            >
+              +
+            </button>
+          </div>
+
+          <button
+            class="remove"
+            @click="cartStore.removeFromCart(item.id)"
+          >
+            Remove
+          </button>
+        </div>
+      </div>
+
+      <!-- Order Summary (Outside v-for) -->
+      <div class="cart-summary">
+        <h2>Order Summary</h2>
+
+        <div>
+          <span>Subtotal</span>
+          <span>₹{{ cartTotal }}</span>
+        </div>
+
+        <div>
+          <span>Shipping</span>
+          <span>Free</span>
+        </div>
+
+        <div class="total">
+          <span>Total</span>
+          <span>₹{{ cartTotal }}</span>
+        </div>
+
+        <button class="checkout">
+          Proceed to Checkout
+        </button>
+      </div>
+
+    </div>
   </div>
-
-  <h3 v-if="cartProducts.length">Total: {{ cartTotal }}</h3>
 </template>
