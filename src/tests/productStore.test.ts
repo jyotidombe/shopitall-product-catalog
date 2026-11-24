@@ -10,31 +10,34 @@ vi.mock('../services/productService', () => ({
 
 const sampleProducts: Product[] = [
   {
-    id: '1',
+    id: 1,
     title: 'Wireless Headphones',
     price: 40,
     description: 'Comfortable headphones',
     category: 'electronics',
     image: '/headphones.png',
     rating: { rate: 3.8, count: 20 },
+    isVisited: false
   },
   {
-    id: '2',
+    id: 2,
     title: 'Premium Headphones',
     price: 70,
     description: 'Over-ear headphones',
     category: 'electronics',
     image: '/premium.png',
     rating: { rate: 4.7, count: 50 },
+    isVisited: false,
   },
   {
-    id: '3',
+    id: 3,
     title: 'Silver Bracelet',
     price: 25,
     description: 'A simple bracelet',
     category: 'jewelery',
     image: '/bracelet.png',
     rating: { rate: 4.2, count: 12 },
+    isVisited: false,
   },
 ]
 
@@ -51,7 +54,7 @@ describe('product store', () => {
 
     expect(
       store.groupedProducts[0].products.map((product) => product.id),
-    ).toEqual(['2', '1'])
+    ).toEqual([2, 1])
   })
 
   it('searches product titles without case sensitivity', () => {
@@ -62,7 +65,7 @@ describe('product store', () => {
 
     expect(
       store.filteredProducts.map((product) => product.id),
-    ).toEqual(['1', '2'])
+    ).toEqual([1, 2])
   })
 
   it('groups products under their categories', () => {
@@ -74,7 +77,7 @@ describe('product store', () => {
     expect(store.groupedProducts).toHaveLength(2)
     expect(store.groupedProducts[0].products.map(
       (product) => product.id,
-    )).toEqual(['2', '1'])
+    )).toEqual([2, 1])
   })
 
   it('returns no matches for an unknown search term', () => {
